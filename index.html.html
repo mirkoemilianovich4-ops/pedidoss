@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<title>Mir Cookies - Pedidos</title>
+
+
+	<style>
+		body {
+			margin: 0;
+			font-family: Arial, Helvetica, sans-serif;
+			background: #f4eee6;
+		}
+
+
+		.container {
+
+			width: 90%;
+			max-width: 500px;
+			margin: 40px auto;
+
+			background: white;
+
+			padding: 25px;
+
+			border-radius: 20px;
+
+			box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
+
+		}
+
+
+		h1 {
+
+			text-align: center;
+			color: #6b3e1e;
+
+		}
+
+
+		h2 {
+
+			color: #6b3e1e;
+
+		}
+
+
+
+		input,
+		select,
+		textarea,
+		button {
+
+			width: 100%;
+
+			padding: 12px;
+
+			margin-top: 10px;
+
+			border-radius: 10px;
+
+			border: 1px solid #ddd;
+
+			box-sizing: border-box;
+
+			font-size: 16px;
+
+		}
+
+  textarea {
+
+			height: 90px;
+			resize: none;
+
+		}
+
+
+
+		button {
+
+			background: #8B4513;
+
+			color: white;
+
+			border: none;
+
+			cursor: pointer;
+
+			font-size: 17px;
+
+		}
+
+
+
+		button:hover {
+
+			background: #6d3410;
+
+		}
+
+
+
+		#pedido {
+
+			display: none;
+
+		}
+
+
+
+		.total {
+
+			margin-top: 20px;
+
+			padding: 15px;
+
+			background: #f5eadc;
+
+			border-radius: 15px;
+
+			text-align: center;
+
+		}
+
+
+
+		#total {
+
+			font-size: 28px;
+
+			color: #2e7d32;
+
+			font-weight: bold;
+
+		}
+	</style>
+
+
+
+<link href='style.css' rel='stylesheet'/></head>
+
+
+<body>
+
+
+
+	<!-- LOGIN -->
+
+	<div class="container" id="login">
+
+
+		<h1> Mir Cookies</h1>
+
+
+		<h3>Ingresar</h3>
+
+
+		<input type="password" id="pass" placeholder="Contraseña">
+
+
+		<button onclick="entrar()">
+
+Entrar
+
+</button>
+
+
+	</div>
+
+
+
+
+
+	<!-- PEDIDOS -->
+
+
+	<div class="container" id="pedido">
+
+
+		<h1> Nuevo Pedido</h1>
+
+
+
+		<input id="nombre" placeholder="Nombre y apellido">
+
+
+
+		<input id="telefono" placeholder="WhatsApp">
+
+
+
+
+
+		<select id="producto" onchange="calcular()">
+
+
+
+<option value="">
+
+Elegir Cookie
+
+</option>
+
+
+
+<option value="2900">
+
+ Clásica - $2900
+
+</option>
+
+
+
+<option value="3100">
+
+ Oreo - $3100
+
+</option>
+
+
+
+<option value="3100">
+
+ Red Velvet - $3100
+
+</option>
+
+
+
+<option value="3100">
+
+ Doble Chocolate - $3100
+
+</option>
+
+
+</select>
+
+
+
+
+		<input type="number" id="cantidad" value="1" min="1" oninput="calcular()">
+
+
+
+
+
+		<textarea id="comentarios" placeholder="Comentarios del pedido">
+</textarea>
+
+
+
+
+		<div class="total">
+
+
+			<h3>Total</h3>
+
+
+			<span id="total">
+
+$0
+
+</span>
+
+
+		</div>
+
+
+
+
+		<button onclick="enviar()">
+
+Enviar Pedido 
+
+</button>
+
+
+
+		<h3 id="resultado"></h3>
+
+
+
+	</div>
+
+
+
+
+
+
+	<script>
+		const contraseña="mircookies1";
+
+
+
+function entrar(){
+
+
+let pass=document.getElementById("pass").value;
+
+
+
+if(pass===contraseña){
+
+
+document.getElementById("login").style.display="none";
+
+document.getElementById("pedido").style.display="block";
+
+
+}else{
+
+
+alert("Contraseña incorrecta");
+
+
+}
+
+
+}
+
+
+
+
+function calcular(){
+
+
+let precio =
+Number(document.getElementById("producto").value);
+
+
+
+let cantidad =
+Number(document.getElementById("cantidad").value);
+
+
+
+let total = precio * cantidad;
+
+
+
+document.getElementById("total").innerHTML =
+
+"$" + total.toLocaleString("es-AR");
+
+
+}
+
+
+
+
+
+
+
+function enviar(){
+
+
+
+let nombre =
+document.getElementById("nombre").value;
+
+
+
+let telefono =
+document.getElementById("telefono").value;
+
+
+
+let productoSelect =
+document.getElementById("producto");
+
+
+
+let producto =
+productoSelect.options[productoSelect.selectedIndex].text;
+
+
+
+let cantidad =
+document.getElementById("cantidad").value;
+
+
+
+let total =
+document.getElementById("total").innerHTML;
+
+
+
+let comentarios =
+document.getElementById("comentarios").value;
+
+
+
+
+
+let pedido = {
+
+
+nombre:nombre,
+
+telefono:telefono,
+
+producto:producto,
+
+cantidad:cantidad,
+
+total:total,
+
+comentarios:comentarios,
+
+fecha:new Date().toLocaleString()
+
+
+};
+
+
+
+
+
+
+let pedidos =
+
+JSON.parse(localStorage.getItem("pedidos")) || [];
+
+
+
+pedidos.push(pedido);
+
+
+
+localStorage.setItem(
+
+"pedidos",
+
+JSON.stringify(pedidos)
+
+);
+
+
+
+
+
+
+
+let mensaje =
+
+` NUEVO PEDIDO MIR COOKIES
+
+ Cliente: ${nombre}
+
+ WhatsApp: ${telefono}
+
+ Producto: ${producto}
+
+ Cantidad: ${cantidad}
+
+ Total: ${total}
+
+ Comentarios: ${comentarios}`;
+
+
+
+// ABRIR WHATSAPP SIN ERROR
+
+window.location.href =
+
+"https://wa.me/5491126763091?text="
+
++ encodeURIComponent(mensaje);
+
+
+
+
+
+document.getElementById("resultado").innerHTML =
+
+"✅ Pedido guardado correctamente";
+
+
+
+}
+
+	</script>
+
+
+
+
+<script src='script.js'></script>
+</body>
+
+</html>
